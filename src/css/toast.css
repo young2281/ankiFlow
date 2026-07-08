@@ -1,0 +1,74 @@
+/* ===== 공통 ===== */
+.ankiflow-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+
+  box-sizing: border-box;
+  width: 320px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 12px 15px;
+  background: var(--ankiflow-white);
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .1);
+  overflow: hidden;
+  font-family: -apple-system, sans-serif;
+}
+
+.ankiflow-toast__icon {
+  flex: 0 0 auto;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  margin-top: 1px;
+  background: var(--ankiflow-c);
+}
+
+.ankiflow-toast__msg {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ankiflow-text);
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.ankiflow-toast__close {
+  flex: 0 0 auto;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--ankiflow-grey);
+  padding: 0;
+  line-height: 1;
+}
+
+.ankiflow-toast__loadbar {
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 3px;
+  width: 0;
+  background: var(--ankiflow-c);
+  opacity: .4;
+}
+
+/* ===== 로딩 ===== */
+.ankiflow-toast--loading .ankiflow-toast__close { display: none; }
+.ankiflow-toast--loading .ankiflow-toast__loadbar {
+  animation: ankiflow-load 5s linear forwards;
+}
+@keyframes ankiflow-load {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* ===== type → 색 연결 ===== */
+.ankiflow-toast--success { --ankiflow-c: var(--ankiflow-green); }
+.ankiflow-toast--error   { --ankiflow-c: var(--ankiflow-red); }
+.ankiflow-toast--info    { --ankiflow-c: var(--ankiflow-blue); }
+.ankiflow-toast--warning { --ankiflow-c: var(--ankiflow-amber); }

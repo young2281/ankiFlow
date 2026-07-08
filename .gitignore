@@ -1,0 +1,39 @@
+markdown/ 
+# ── 의존성 (npm 설치 시 생김, 용량 큼 → 커밋 X) ──
+node_modules/
+
+# ── 빌드 결과물 (Vite 등 번들러 붙이면 생김) ──
+dist/
+build/
+*.zip          # 익스텐션 패키징 산출물
+*.crx          # 크롬 확장 패키지
+*.pem          # 확장 서명 키 (절대 커밋 금지!)
+
+# ── 환경변수 / 비밀 (API 키 등) ──
+.env
+.env.*
+!.env.example  # 예시 파일은 커밋 허용
+
+# ── 테스트 커버리지 (Vitest 등) ──
+coverage/
+
+# ── 로그 ──
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── OS가 만드는 잡파일 ──
+.DS_Store        # macOS
+Thumbs.db        # Windows
+Desktop.ini      # Windows
+
+# ── 에디터 설정 ──
+.vscode/
+.idea/
+*.swp
+
+# ── 캐시 ──
+.cache/
+.vite/

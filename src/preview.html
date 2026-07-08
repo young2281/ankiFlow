@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="css/colors.css">
+  <link rel="stylesheet" href="css/toast.css">
+</head>
+<body>
+  <button onclick="toast.success('카드에 담았어요')">success</button>
+  <button onclick="toast.error('전송 실패')">error</button>
+  <button onclick="toast.info('알림입니다')">info</button>
+  <button onclick="toast.warning('Selected text is too short. Please select at least 5 characters.')">warning</button>
+  <button onclick="testLoading()">loading → done</button>
+
+  <script src="content/toast.js"></script>
+  <script>
+    function testLoading() {
+      const t = toast.successLoading("카드 만드는 중…");
+      setTimeout(() => t.done({ type: "success", message: "완료!" }), 3000);
+    }
+  </script>
+</body>
+</html>
