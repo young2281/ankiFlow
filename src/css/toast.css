@@ -68,7 +68,7 @@
 }
 
 /* ===== type → 색 연결 ===== */
-.ankiflow-toast--success { --ankiflow-c: var(--ankiflow-green); }
-.ankiflow-toast--error   { --ankiflow-c: var(--ankiflow-red); }
-.ankiflow-toast--info    { --ankiflow-c: var(--ankiflow-blue); }
-.ankiflow-toast--warning { --ankiflow-c: var(--ankiflow-amber); }
+.ankiflow-toast--success { --ankiflow-c: var(--toast-green); }
+.ankiflow-toast--error   { --ankiflow-c: var(--toast-red); }
+.ankiflow-toast--info    { --ankiflow-c: var(--toast-blue); }
+.ankiflow-toast--warning { --ankiflow-c: var(--toast-amber); }

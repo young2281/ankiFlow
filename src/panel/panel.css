@@ -1,0 +1,294 @@
+* { box-sizing: border-box; } /* 이게 뭔뜻 ?*/
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  color: var(--ankiflow-text); 
+}
+
+/* 세로 꽉 채우고 리스트만 스크롤되게 -> 근데 이 container 안에 header 도 있는데 #text-list 뿐만 아니라 header 도 스크롤 되는 거 아님? 그런데 나는 헤더는 가만히 위에 붙어있는 것을 원함 <- 어떻게 구현? */
+.panel-container {
+  display: flex; /* flex 는 한줄씩 레이아웃, 세로로 일렬 세우는 레이아웃*/
+  flex-direction: column;
+  height: 100vh; /* 이 값들(height, padding, gap) 고정해 놔도 되는 건가? 다른 크기 화면에서 열면 어색해지진 않나? ?*/
+}
+
+/* ── 헤더 ── */
+.panel-header {
+  display: grid;
+  grid-template-columns: 1fr auto; /* 1fr 이 뭐지?  */
+  align-items: start; /* 바로 붙여서 시작해라라는 뜻인가?   */
+  gap: 18px 12px;
+  background : var(--panel-paleBlue);
+  padding: 24px;
+}
+
+.instruction  { 
+  font-size: 18px;
+  grid-column: 1; 
+  grid-row: 1;
+  margin: 0;  
+  font-weight: 700;  
+} 
+
+.settings-btn { 
+  grid-column: 2; 
+  grid-row: 1; 
+  border: none;        
+  background: none;   
+  padding: 0;
+  cursor: pointer; /*클릭 가능*/
+} 
+.settings-btn svg {
+  width: 24px;        
+  height: 24px;
+}
+
+.expand-btn { 
+  border: none;         
+  background: none;    
+  cursor: pointer; /*클릭 가능*/
+} 
+.expand-btn svg {
+  width: 10px;        
+  height: 7px;
+}
+
+.add-btn { 
+  border: none;         
+  background: none;    
+  cursor: pointer; /*클릭 가능*/
+} 
+/* .add-btn svg {
+  width: 14px;        
+  height: 14px;
+} */
+
+.edit-btn { 
+  border: none;         
+  background: none;    
+  cursor: pointer; /*클릭 가능*/
+} 
+/* .edit-btn svg {
+  width: 18px;        
+  height: 18px;
+} */
+
+.delete-btn { 
+  border: none;         
+  background: none;    
+  cursor: pointer; /*클릭 가능*/
+} 
+/* .delete-btn svg {
+  width: 16px;        
+  height: 18px;
+} */
+
+
+
+.mode-row {
+  grid-column: 1 / -1;  /* 이건 무슨의미이지? */
+  grid-row: 2;
+  display: flex;
+  gap: 8px; 
+}
+
+.mode-label {
+  font-weight: 500; 
+  font: 5px;
+  color: #6A6A6A;
+}
+
+.switch{ /*재사용할 스위치 컴포넌트*/
+  --w: 46px;                 
+  --h: 20px;                
+  --gap: 4px; /* 이건 어디 여백이지? gap 과 padding 차이가 뭐지?  */
+  --on:  var(--panel-blue); 
+  --off: var(--ankiflow-grey);
+
+  display: inline-flex;      /* align-items 작동시키기 위해 */
+  align-items: center; /* 가운데 정렬 왜 함?  */
+  cursor: pointer;
+}
+
+.switch input { display: none; }   
+/* 진짜 체크박스 숨김 = 상태만 담당 */
+
+.switch-slider { /*길죽한 pill 모양 바탕, on off 에 따라 색상이 바뀜*/
+  position: relative;        /* ★ 글자 absolute의 기준점 */
+  display: flex; /* display: inline-block; 과 display: flex 와의 차이가 뭐지?  */
+  align-items: center; /*가운데 정렬 왜함? */
+  width: var(--w);
+  height: var(--h);
+  padding: var(--gap);   
+  border-radius: 999px; /*동그라미*/
+  background: var(--off);
+  transition: background 0.2s;
+}
+.switch .switch-slider::before { /* 그 요소 내용물 맨 앞에 끼워 넣는 가짜 자식 상자 */
+  content: "";
+  flex: 0 0 auto;
+  width: calc(var(--h) - var(--gap) * 2);  
+  height: calc(var(--h) - var(--gap) * 2);
+  border-radius: 50%;
+  background: var(--ankiflow-white);
+  transition: transform 0.2s;
+}
+
+.switch .switch-slider::after {/*그 요소 내용물 맨 뒤에 끼워 넣는 가짜 자식 상자*/
+  content: "OFF";
+  position: absolute; 
+  /*이거 왜 절대위치이지?*/
+  right: var(--gap);
+  display: flex; 
+  align-items: center;
+  font-size: 12px; 
+  font-weight: 700; 
+  color: var(--ankiflow-white);
+}
+
+/* ── ON 상태(체크됨) ── */
+.switch input:checked + .switch-slider {
+  background: var(--on);
+}
+.switch input:checked + .switch-slider::before {
+  transform: translateX(calc(var(--w) - var(--h)));      
+}
+.switch input:checked + .switch-slider::after {
+  content: "ON";
+  left: calc(var(--gap) + 4px);                             
+}
+
+/* ── 리스트 (남는 공간 채우고 스크롤) ── */
+#text-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;              /* 남는 세로 공간을 전부 차지 */
+  overflow-y: auto;     /* 넘치면 스크롤 */
+  display: flex;
+  flex-direction: column;
+}
+
+#text-list li {
+  align-items: stretch;     /* ★ center 대신 stretch → 자식이 가로 100% */
+  padding: 16px 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+#text-list li .row {
+  display: flex;   /*가로로 한 줄*/
+  align-items: center;
+  gap: 8px;
+}
+
+#text-list li .row input:not(:checked) {
+  appearance: none;
+  background: transparent;
+  width: 14px; height: 14px;
+  border: 2px solid var(--ankiflow-grey);
+  border-radius: 2px;
+  accent-color: var(--panel-blue);
+}
+
+#text-list li .row input:checked {
+  width: 14px; height: 14px;
+  accent-color: var(--panel-blue);
+  border-color: var(--panel-blue);
+  content: "✓";
+  color: #fff;
+}
+
+#text-list li:has(input:not(:checked)){
+  background : rgba(0, 0, 0, 0.15);
+  color : rgba(0, 0, 0, 0.5);
+  order: 1; 
+}
+
+#text-list li .detail { display: none; } /*display 속성이 뭐지? none 은 또 뭐지? */
+#text-list li.expanded .detail { display: block; } /*display 속성이 뭐지? block 은 또 뭐지? none 과의 차이가 뭐지?  */
+#text-list li.expanded .row { display: none; }
+
+
+#text-list li .text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#text-list li.expanded .detail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+
+#text-list li.expanded .detail .expand-btn {
+  padding: 6px;
+  align-self: start;
+  transform: rotate(180deg);
+  grid-column: 1;
+  grid-row: 1;
+}
+
+#text-list li.expanded .detail .actions {
+  display: flex;
+  gap: 8px;
+  padding: 0px 6px;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+#text-list li.expanded .detail .actions button {
+  justify-content: center;  /* 가로로도 가운데 모음 */
+  gap: 6px;                 /* ★ 아이콘과 글자 사이 간격 */
+  padding: 12px 16px;
+  background: var(--panel-paleBlue);
+  border-radius: 99px;
+  cursor: pointer;
+  display: inline-flex;      
+  align-items: center; 
+}
+
+#text-list li.expanded .detail .actions button svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;   /* 아이콘이 눌리거나 늘어나지 않게 고정 */
+}
+
+#text-list li.expanded .detail .full-text {
+  grid-column: 1 / -1;   /* ★ 첫 칸부터 마지막 칸까지 = 전체 폭 */
+  grid-row: 2; 
+  white-space: normal;
+  overflow: visible; 
+  /* word-break: break-word; */
+  padding: 6px;
+}
+
+/* ── 상태 메시지 ── */
+#status {
+  margin: 0;
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 6px;
+}
+
+/* ── 전송 버튼 ── */
+#send-btn {
+  margin : 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 999px;
+  background: var(--panel-blue);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;  
+  cursor: pointer;
+}
+#send-btn:disabled {
+  background: var(--ankiflow-grey);
+  cursor: default;
+}

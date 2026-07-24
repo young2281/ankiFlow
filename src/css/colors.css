@@ -2,8 +2,12 @@
   --ankiflow-white:  #edf2f8;
   --ankiflow-grey:   #9ca3af;
   --ankiflow-text:   #374151;
-  --ankiflow-green:  #53C31B;
-  --ankiflow-red:    #F5212D;
-  --ankiflow-blue:   #1990FF;
-  --ankiflow-amber:  #FAAD14;
+  --toast-green:  #53C31B;
+  --toast-red:    #F5212D;
+  --toast-blue:   #1990FF;
+  --toast-amber:  #FAAD14;
+  --panel-blue : #5A88FE;
+  --panel-paleBlue:#E6EDFF;
 }
+
+/* 이 파일에 접근하는 코드가 toast.html/css/js 에 없는데 어떻게 색상이 나오고 있는 거지?  */

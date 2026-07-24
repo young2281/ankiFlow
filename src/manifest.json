@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "브라우저에서 고른 텍스트를 Anki 카드로 바로 만들어주는 확장",
 
-  "permissions": ["storage", "activeTab", "scripting"],
+  "permissions": ["storage", "activeTab", "scripting", "sidePanel"],
 
   "host_permissions": [
     "https://claude.ai/*",
@@ -18,7 +18,7 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content/toast.js", "lib/storage.js", "content/collect.js"],
+      "js": ["content/toast.js", "lib/storage.js", "content/drag.js", "content/collect.js"],
       "css": ["css/colors.css", "css/toast.css"]
     },
     {
@@ -28,8 +28,11 @@
   ],
 
   "action": {
-    "default_popup": "popup/popup.html",
     "default_title": "AnkiFlow"
+  },
+
+  "side_panel": {
+    "default_path": "panel/panel.html"
   },
 
   "options_page": "options/options.html"

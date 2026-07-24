@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../css/colors.css" />
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="panel-container">
+    <header class="panel-header">
+      <h1 class="instruction">Drag text on the website to make learning cards</h1>
+      <div class="mode-row">
+        <label class="switch">
+          <input type="checkbox" id="collect-toggle">
+          <span class="switch-slider"></span>
+        </label>
+        <label class="mode-label">Collect mode</label>
+      </div>  
+      <button class = "settings-btn">
+        <svg> <use href = "../icons/sprite.svg#icon-settings"></use> </svg>
+      </button> 
+    </header>
+
+    <!-- <li>들은 panel.js가 storage.cart 보고 채움 -->
+    <ul id="text-list"></ul>
+
+    <button id="send-btn">Make cards</button>
+  </div>
+
+  <!-- storage.js가 먼저 로드돼야 panel.js에서 저장되어있는 cart 에 접근 가능 -->
+  <script src="../lib/storage.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
