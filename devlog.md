@@ -83,3 +83,12 @@ render()가 onChanged를 구독(75~80줄)하니 즉시 목록이 그려져요.
 비우고 싶으면: chrome.storage.local.remove("cart") → empty 상태도 테스트 가능. 
 -> error! Uncaught TypeError: Cannot read properties of undefined (reading 'local')
     at <anonymous>:1:16
+
+
+Uncaught (in promise) TypeError: Error in invocation of storage.set(object items, optional function callback): No matching signature.
+    at saveText (storage.js:51:32)
+    at async HTMLUListElement.<anonymous> (panel.js:62:5)
+-> 
+await chrome.storage.local.set(cart);
+await chrome.storage.local.set({cart});
+                    { cart }는 { cart: cart }  키와 값 쌍 (key-value 형태여야 함)

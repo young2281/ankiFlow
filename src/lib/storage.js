@@ -15,6 +15,14 @@ async function setAddId(id){ // Add 버튼을 누른경우 새로운 id 를 저�
     await chrome.storage.local.set({addId: id}); 
 }
 
+async function getEditId(){ 
+    const { editId = null } = await chrome.storage.local.get("editId");
+    return editId; 
+}
+async function setEditId(id){
+    await chrome.storage.local.set({editId: id}); 
+}
+
 async function getCart(){
     const { cart = [] } = await chrome.storage.local.get("cart"); // cart 속성을 가지고 있는 객체에서 cart 속성을 뽑아라, 없을 경우는 빈 배열[] 사용
     return cart; 
@@ -40,7 +48,7 @@ async function saveText(id, newText){
     const cart = await getCart(); 
     const item = cart.find(i => i.id == id); // item 은 이미 cart 안에 있는 요소라서 업데이트 해줄 필요 없음
     if(item) item.text = newText; 
-    await chrome.storage.local.set()
+    await chrome.storage.local.set({cart});
 }
 /* 
     cart.map(i => i.id == id ? {...i, text : newText} : i); 
