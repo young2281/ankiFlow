@@ -16,20 +16,110 @@
         </label>
         <label class="mode-label">Collect mode</label>
       </div>  
-      <button class = "settings-btn">
+      <button id = "setting-btn">
         <svg> <use href = "../icons/sprite.svg#icon-settings"></use> </svg>
       </button> 
     </header>
 
     <!-- <li>들은 panel.js가 storage.cart 보고 채움 -->
-    <ul id="text-list"></ul>
+    <div class="list-view">
+      <ul id="text-list"></ul>
+    </div>
 
-    <button id="send-btn">Make cards</button>
+    <div class="backdrop" id="form-backdrop"></div>
+    <div class="option-form">
+      <div class="handle-container">
+        <div class="drag-handle"></div>
+      </div>
+      
+      <header class="option-head">
+        <p>Card Options</p>
+        <button class = "x-btn" id="options-form-close-btn">
+          <svg> <use href = "../icons/sprite.svg#icon-x"></use> </svg>
+        </button> 
+      </header>
+      <div class="option1">
+        <p>How detailed should the questionnaire be?</p>
+        <div class="detail-option" id="detail-radio">
+          <div>
+            <input type="radio" id="simple" name="detail-option" value="simple" />
+            <label for="simple">Simple</label>
+          </div>
+          <div>
+            <input type="radio" id="moderate" name="detail-option" value="moderate" checked/>
+            <label for="moderate">Moderate</label>
+          </div>
+          <div>
+            <input type="radio" id="detailed" name="detail-option" value="detailed" />
+            <label for="detailed">Detailed</label>
+          </div>
+        </div>
+      </div>
+      
+      <div class="option2">
+        <p>Enter a custiom instruction (Optional)</p>
+        <input type ="text" id= "custum-input" placeholder="Enter a custom instructions, if any">
+      </div>
+
+      <div class="option3">
+        <p>Google Studio API key </p>
+        <input type ="text" id= "key-input" placeholder="Google studio api key is required">
+        <button class="fix-btn" id="key-fix-btn">fix</button>
+      </div>
+      <footer class="optionForm-footer">
+        <button id="generate-btn">Generate now</button>
+      </footer>
+      
+    </div>
+
+
+    <div class="setting-form">
+      <header class="setting-head">
+        <span> 
+          <!-- div id 로 고치는게 나을거 같고 setting 은 p tag 로 따로 만드는게 나을듯 -->
+        <svg> <use href = "../icons/sprite.svg#icon-settings"></use> </svg>
+        Setting
+        </span>
+        <button class = "close-btn" id="setting-form-close-btn">
+          <svg> <use href = "../icons/sprite.svg#icon-close"></use> </svg>
+        </button> 
+      </header>
+
+      <section>
+        <label>Google Studio api key</label>
+        <input type ="text" id= "input-api" required placeholder="Paste your key here">
+        <span class="warn">You should fill in this blank.</span>
+      </section>
+
+      <section>
+        <label>Language</label>
+        <select id="input-language">
+          <option value = "en"> English </option>
+          <option value = "ko"> 한글 </option>
+        </select>
+      </section>
+
+      <section>
+      <a class="issue" href="">
+        <label>Report the issues</label>
+      </a>
+      </section>
+    </div>
+
+    <div class="confirm-view" hidden>
+      <ul id="card-list"></ul>
+    </div>
+    <footer class="panel-footer">
+      <button id="make-btn">Make cards</button>
+    </footer>
   </div>
 
   <!-- storage.js가 먼저 로드돼야 panel.js에서 저장되어있는 cart 에 접근 가능 -->
   <script src="../lib/storage.js"></script>
+  <script src="../lib/ai.js"></script>
   <script src="itemView.js"></script>
   <script src="panel.js"></script>
+  <script src="optionForm.js"></script>
+  <script src="settingForm.js"></script>
 </body>
 </html>

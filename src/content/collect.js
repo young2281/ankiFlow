@@ -41,18 +41,19 @@ initDrag({
   },
 });
 
-async function collectToast(mode){
+async function collectToast(mode){ // toggle 이 true 일 때의 동작과 false 일 때의 동작을 다르게 -> 메서드를 쪼개야 함
   if(mode) {
     if(!toggleToast) toggleToast = toast.infoLoading("...드래그하세요");
   }
-  else {
-    if(toggleToast){
-      toggleToast.close(); 
-      toggleToast = null;
-    }
-    toggleToast = toast.info("collect mode is off. ");
-    toggleToast = null;
-  }
+  // else {
+  //   if(toggleToast){
+  //     toggleToast.close(); 
+  //     toggleToast = null;
+  //   }
+  //   toggleToast = toast.info("collect mode is off. ");
+  //   // 새로 렌더링이 될 때마다 호출되는데 한번 딱 껐을 때만 toast 메시지 나오게 못하나?  
+  //   toggleToast = null;
+  // }
 }
 
 async function addToast(id, text) {
@@ -82,7 +83,7 @@ function buildItem(text) {
         id: Date.now(),
         text,
         url: location.href,
-        title: document.title,
+        source: document.title,
         createdAt: new Date().toISOString(),
         checked : true, 
     }

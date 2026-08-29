@@ -14,6 +14,10 @@ body {
   height: 100vh; /* 이 값들(height, padding, gap) 고정해 놔도 되는 건가? 다른 크기 화면에서 열면 어색해지진 않나? ?*/
 }
 
+section {
+  margin-bottom: 12px;
+}
+
 /* ── 헤더 ── */
 .panel-header {
   display: grid;
@@ -24,6 +28,14 @@ body {
   padding: 24px;
 }
 
+footer{
+  padding: 20px;
+  flex-shrink: 0;
+}
+.optionForm-footer{
+  padding: 20px 0px 0px 0px;
+}
+
 .instruction  { 
   font-size: 18px;
   grid-column: 1; 
@@ -32,7 +44,7 @@ body {
   font-weight: 700;  
 } 
 
-.settings-btn { 
+#setting-btn { 
   grid-column: 2; 
   grid-row: 1; 
   border: none;        
@@ -40,9 +52,91 @@ body {
   padding: 0;
   cursor: pointer; /*클릭 가능*/
 } 
-.settings-btn svg {
+
+#setting-btn svg {
   width: 24px;        
   height: 24px;
+}
+
+.setting-head{
+  display: flex;
+  justify-content: space-between;
+}
+.setting-head span svg{
+  align-items: center;
+  width: 24px;        
+  height: 24px;
+}
+
+.setting-head span{
+  gap: 18px 12px;
+  display: flex;
+  font-size: 18px;
+  font-weight: 700;  
+}
+
+.setting-form{
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 80%;
+  background: #fff;
+  border-radius: 10px 0 0 10px;
+  padding: 24px; 
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 100;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform .3s, visibility .3s;
+}
+
+.setting-form.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.setting-form header{
+  margin-bottom: 20px
+}
+
+.option-form{
+  position: fixed;
+  left:0; bottom: 0; right:0;
+  background: #fff;
+  border-radius: 10px 10px 0 0;
+  padding: 16px; 
+  z-index: 100;
+  transform: translateY(-100%);
+  visibility: hidden;
+  z-index: 100;
+  transition: transform .3s, visibility .3s;
+}
+.option-form.open {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.close-btn{
+  border: none;         
+  background: none;    
+  cursor: pointer; /*클릭 가능*/
+}
+
+.x-btn { 
+  border: none;         
+  background: none;    
+  cursor: pointer; /*클릭 가능*/
+} 
+
+.x-btn svg{
+  width:18px;
+  height:18px;
+}
+
+.close-btn svg{
+  width: 10px;
+  height: 16px;
 }
 
 .expand-btn { 
@@ -166,7 +260,6 @@ body {
   margin: 0;
   padding: 0;
   flex: 1;              /* 남는 세로 공간을 전부 차지 */
-  overflow-y: auto;     /* 넘치면 스크롤 */
   display: flex;
   flex-direction: column;
 }
@@ -206,10 +299,18 @@ body {
   order: 1; 
 }
 
-#text-list li .detail { display: none; } /*display 속성이 뭐지? none 은 또 뭐지? */
-#text-list li.expanded .detail { display: block; } /*display 속성이 뭐지? block 은 또 뭐지? none 과의 차이가 뭐지?  */
+#text-list li .detail { display: none; } 
+#text-list li.expanded .detail { display: block; } 
 #text-list li.expanded .row { display: none; }
 
+.option-form { display: none; }
+.option-form.open { display: block; }
+
+.list-view {
+  overflow-y:auto;
+  /* padding-bottom: 20px */
+  flex: 1;
+}
 
 #text-list li .text {
   flex: 1;
@@ -305,6 +406,7 @@ body {
 #text-list li.expanded .edit-input {
   grid-column: 1 / -1;
   margin : 10px;
+  min-height: 100px;
 }
 
 
@@ -319,9 +421,8 @@ body {
   border-radius: 6px;
 }
 
-/* ── 전송 버튼 ── */
-#send-btn {
-  margin : 20px;
+#make-btn {
+  /* margin : 20px; */
   padding: 12px;
   border: none;
   border-radius: 999px;
@@ -330,10 +431,114 @@ body {
   font-size: 14px;
   font-weight: 500;  
   cursor: pointer;
+  width: 100%;
+  /* margin-top: auto; */
+  /* flex-shrink:0; */
+  /* outline: 20px solid #FFFFFF; */
 }
-#send-btn:disabled {
+#generate-btn {
+  /* margin : 20px; */
+  padding: 12px;
+  border: none;
+  border-radius: 999px;
+  background: var(--panel-blue);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;  
+  cursor: pointer;
+  width: 100%;
+  /* margin-top: auto; */
+  /* flex-shrink:0; */
+  /* outline: 20px solid #FFFFFF; */
+}
+#make-btn:disabled {
   background: var(--ankiflow-grey);
   cursor: default;
 }
 
+.setting-form.open div {
+  margin : 10px;
+}
 
+.setting-form.open .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+  opacity: 0;
+  visibility: hidden;              
+  transition: opacity .3s, visibility .3s;
+  z-index: 90;                    
+}
+
+.backdrop.open { opacity: 1; visibility: visible; }
+
+.handle-container{
+  padding:4px;
+}
+
+.drag-handle {
+  width: 40px;
+  height: 4px;
+  background-color: #e0e0e0; /* 연한 회색 */
+  border-radius: 2px;
+  margin: auto; /* 가로 중앙 정렬 및 아래 여백 */
+  cursor: grab; /* 손바닥 모양 커서로 드래그 힌트 제공 */
+  
+}
+
+.drag-handle:active {
+  cursor: grabbing; /* 드래그 중일 때 쥐는 모양으로 변경 */
+}
+
+.option-head {
+  justify-content: space-between;
+  display: flex;
+  flex-direction:row;
+}
+.option-head p{
+  font-weight: 500; 
+  font: 5px;
+  color: #6A6A6A;
+}
+
+input[type="text"]{
+  width: 100%;
+}
+#input-options{
+  margin:0px 5px 10px;
+}
+
+.detail-option {
+  display: flex;         
+  flex-direction: row;               
+}
+
+.option-form p {
+   margin:5px; 
+}
+
+.option1,
+.option2{
+  padding: 16px 0px;
+  border: 1px solid #e2e8f0;      
+  border-radius: 14px;            
+}
+
+.warn {
+  font: 5px;
+  visibility: hidden;
+  color:var(ankiflow-red);
+  /* margin-top: 6px; */
+}
+.warn .visible{
+  visibility:visible;
+}
+/* .input-api .warn{
+
+} */

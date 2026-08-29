@@ -1,4 +1,21 @@
 const DEFAULT_COLLECTMODE = false;
+
+async function getLanguage(){
+    const {language= "en"} = await chrome.storage.local.get("language");
+    return language;
+}
+async function setLanguage(lang){
+    await chrome.storage.local.set({language : lang});
+}
+
+async function getApiKey(){
+  const { apiKey = "" } = await chrome.storage.local.get("apiKey");
+  return apiKey;
+}
+async function setApiKey(key){
+  await chrome.storage.local.set({ apiKey: key });
+}
+
 async function getCollectMode(){
     const { collectMode = DEFAULT_COLLECTMODE } = await chrome.storage.local.get("collectMode");
     return collectMode;

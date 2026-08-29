@@ -7,7 +7,7 @@
   "permissions": ["storage", "activeTab", "scripting", "sidePanel"],
 
   "host_permissions": [
-    "https://claude.ai/*",
+    "https://generativelanguage.googleapis.com/*",
     "http://localhost:8765/*"
   ],
 
@@ -20,10 +20,6 @@
       "matches": ["<all_urls>"],
       "js": ["content/toast.js", "lib/storage.js", "content/drag.js", "content/collect.js"],
       "css": ["css/colors.css", "css/toast.css"]
-    },
-    {
-      "matches": ["https://claude.ai/*"],
-      "js": ["content/ai.js"]
     }
   ],
 
@@ -33,7 +29,5 @@
 
   "side_panel": {
     "default_path": "panel/panel.html"
-  },
-
-  "options_page": "options/options.html"
+  }
 }

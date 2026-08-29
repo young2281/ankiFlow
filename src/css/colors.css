@@ -8,6 +8,10 @@
   --toast-amber:  #FAAD14;
   --panel-blue : #5A88FE;
   --panel-paleBlue:#E6EDFF;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px
 }
 
 /* 이 파일에 접근하는 코드가 toast.html/css/js 에 없는데 어떻게 색상이 나오고 있는 거지?  */
